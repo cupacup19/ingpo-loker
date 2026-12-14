@@ -1,0 +1,16 @@
+{
+  "pagar-job-data": {
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 .agents/hooks/jaga-job-data-ag.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

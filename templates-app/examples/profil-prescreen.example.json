@@ -1,0 +1,76 @@
+{
+  "meta": {
+    "profil": "CONTOH - bidang Digital Marketing (ganti via /setup sesuai bidangmu)",
+    "catatan": "File asli milikmu dibuat otomatis oleh /setup di data/job-hunt/profil-prescreen.json. Wajib memuat ejaan Indonesia DAN Inggris di kata_role dan kalibrr_judul_sasaran."
+  },
+  "area_default": "jabodetabek",
+  "pulihkan_aktif": false,
+  "kata_role": [
+    "digital marketing",
+    "performance marketing",
+    "growth marketing",
+    "social media",
+    "content marketing",
+    "seo",
+    "sem",
+    "brand marketing",
+    "marketing specialist",
+    "marketing manager",
+    "pemasaran",
+    "campaign",
+    "kampanye",
+    "crm",
+    "copywrit"
+  ],
+  "kata_role_utuh": [
+    "ads",
+    "kol",
+    "pr"
+  ],
+  "kata_tolak": [
+    "magang",
+    "internship",
+    "trainee",
+    "sales lapangan",
+    "canvasser",
+    "telemarketing",
+    "debt collector",
+    "kasir",
+    "driver",
+    "kurir",
+    "satpam",
+    "security",
+    "accounting",
+    "akuntan",
+    "pajak",
+    "tax",
+    "perawat",
+    "nurse",
+    "apoteker",
+    "chef",
+    "barista",
+    "software engineer",
+    "backend developer",
+    "mobile developer"
+  ],
+  "kata_tolak_utuh": [
+    "intern",
+    "cook"
+  ],
+  "frasa_abaikan": [],
+  "kalibrr_judul_sasaran": [
+    "digital marketing",
+    "performance marketing",
+    "growth",
+    "social media",
+    "content",
+    "seo",
+    "sem",
+    "brand",
+    "marketing",
+    "pemasaran",
+    "campaign",
+    "crm",
+    "copywrit"
+  ]
+}

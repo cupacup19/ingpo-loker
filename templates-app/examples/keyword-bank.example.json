@@ -1,0 +1,95 @@
+{
+  "meta": {
+    "catatan": "CONTOH bank keyword untuk bidang Digital Marketing. File asli milikmu dibuat otomatis oleh /setup di data/job-hunt/keyword-bank.json. Jangan masukkan 'kalibrr' ke field portal karena Kalibrr selalu disapu sekali per run tanpa keyword.",
+    "cara_baca": [
+      "inti = dipakai setiap kali /loker rutin dijalankan.",
+      "opsional = hanya ikut saat /loker luas dijalankan.",
+      "dibuang = keyword yang sudah terbukti terlalu berisik atau nol temuan eksklusif."
+    ]
+  },
+  "inti": {
+    "catatan": "Dipakai setiap kali /loker rutin. Rekomendasi 5 sampai 10 keyword paling relevan dengan profilmu.",
+    "portal": [
+      "linkedin",
+      "jobstreet"
+    ],
+    "kata": [
+      {
+        "kata": "digital marketing specialist",
+        "n": null,
+        "presisi": null,
+        "unik": null,
+        "eksklusif": null,
+        "diukur": null,
+        "catatan": "keyword awal dari /setup"
+      },
+      {
+        "kata": "performance marketing",
+        "n": null,
+        "presisi": null,
+        "unik": null,
+        "eksklusif": null,
+        "diukur": null,
+        "catatan": "keyword awal dari /setup"
+      },
+      {
+        "kata": "social media specialist",
+        "n": null,
+        "presisi": null,
+        "unik": null,
+        "eksklusif": null,
+        "diukur": null,
+        "catatan": "keyword awal dari /setup"
+      },
+      {
+        "kata": "content marketing",
+        "n": null,
+        "presisi": null,
+        "unik": null,
+        "eksklusif": null,
+        "diukur": null,
+        "catatan": "keyword awal dari /setup"
+      },
+      {
+        "kata": "growth marketing",
+        "n": null,
+        "presisi": null,
+        "unik": null,
+        "eksklusif": null,
+        "diukur": null,
+        "catatan": "keyword awal dari /setup"
+      }
+    ]
+  },
+  "opsional": {
+    "catatan": "Ikut dijalankan hanya kalau user memanggil /loker luas.",
+    "portal": [
+      "linkedin",
+      "jobstreet"
+    ],
+    "kata": [
+      {
+        "kata": "brand marketing",
+        "n": null,
+        "presisi": null,
+        "unik": null,
+        "eksklusif": null,
+        "diukur": null,
+        "catatan": "sapuan tambahan"
+      },
+      {
+        "kata": "crm marketing",
+        "n": null,
+        "presisi": null,
+        "unik": null,
+        "eksklusif": null,
+        "diukur": null,
+        "catatan": "sapuan tambahan"
+      }
+    ]
+  },
+  "dibuang": {
+    "catatan": "Keyword yang sudah diuji dan terlalu berisik atau nol temuan eksklusif.",
+    "kata": []
+  }
+}

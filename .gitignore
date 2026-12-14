@@ -1,0 +1,38 @@
+# ==============================================================================
+# DATA PRIBADI USER (100% LOKAL, TIDAK PERNAH MASUK GIT)
+# Semua CV, profil kandidat, riwayat lowongan, dashboard pribadi, dan output
+# berada di folder data/ supaya aman dari bocor dan tidak pernah bentrok saat
+# kamu melakukan update aplikasi.
+# ==============================================================================
+data/
+
+# Lingkungan virtual lokal (untuk fitur edit .docx)
+.venv/
+venv/
+
+# Manifest lokal untuk updater mode Download ZIP
+.ingpo-loker-manifest.json
+
+# Pagar ekstra: jangan sampai CV atau file rahasia yang ditaruh di luar data/ ikut ter-commit
+*.docx
+*.pdf
+.env
+.env.*
+
+# File sementara & artefak pagar #job-data
+job-data.sah.json
+job-data.kunci
+job-data.ditolak-*.txt
+dashboard.backup-*.html
+*.sidik-tmp
+*.tmp
+*.bak
+
+# Python & OS
+__pycache__/
+*.py[cod]
+*$py.class
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/settings.json

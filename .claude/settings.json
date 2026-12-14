@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(python3 tools/job_hunt.py:*)",
+      "Bash(python3 tools/job_board_server.py:*)",
+      "Bash(python3 tools/setup_env.py:*)",
+      "Bash(python3 tools/updater.py:*)",
+      "Bash(python3 tools/docx_edit.py:*)",
+      "Bash(.venv/bin/python tools/docx_edit.py:*)",
+      "Bash(python tools/job_hunt.py:*)",
+      "Bash(python tools/job_board_server.py:*)",
+      "Bash(python tools/setup_env.py:*)",
+      "Bash(python tools/updater.py:*)",
+      "Bash(py -3 tools/job_hunt.py:*)",
+      "Bash(py -3 tools/job_board_server.py:*)",
+      "Bash(py -3 tools/setup_env.py:*)",
+      "Bash(py -3 tools/updater.py:*)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Bash|Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/jaga-job-data.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "Bash|Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/jaga-job-data.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
