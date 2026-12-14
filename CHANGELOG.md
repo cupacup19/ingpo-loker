@@ -3,6 +3,14 @@
 Semua perubahan penting pada **ingpo-loker** dicatat di sini.
 Format mengikuti [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2026-12-15
+
+### Perbaikan Tampilan & Interaksi Career HQ (UI v1.0.1)
+- **Transisi tab portal mulus (`#board-portals` / `.slide-pill`)**: daftar tab portal diperbarui secara in-place sehingga pil aktif bergeser mulus dari tab sebelumnya tanpa melompat dari posisi awal (`x=0`), termasuk saat berpindah ruang kerja atau mengubah ukuran jendela.
+- **Custom dropdown Neo-Bento untuk `Urutkan`**: mengganti `<select>` bawaan browser dengan menu popover kustom yang terbuka tepat 8px di bawah tombol (tidak menutupi tombol di macOS), mendukung tema Light/Dark penuh, sinkron dengan klik kartu KPI dan CTA sidebar, serta navigasi keyboard (`ArrowUp`, `ArrowDown`, `Escape`) dan klik luar.
+- **Kontras pil filter aktif (`.pill` & `.pill.buang`)**: meningkatkan keterbacaan pil filter aktif dan tombol hapus di Light mode maupun Dark mode dengan latar, border, dan state hover yang lebih tegas.
+- **Kompatibilitas uji upgrade UI**: memperbarui test di `tools/test_job_hunt.py` dan `tools/test_updater.py` agar membaca header `INGPO-LOKER-UI-VERSION` secara dinamis dengan regex di setiap kenaikan versi UI berikutnya.
+
 ## [1.0.0] - 2026-12-15
 
 ### Fitur Pertama (Rilis Publik)

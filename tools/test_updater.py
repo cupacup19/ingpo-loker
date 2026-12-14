@@ -11,6 +11,7 @@ import contextlib
 import io
 import json
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -48,9 +49,11 @@ def buat_zip_rilis(sumber_repo, tujuan_zip, versi_baru="1.1.0", ui_versi="1.1.0"
                         continue
                     isi = fp.read_bytes()
                     if rel == "templates-app/dashboard.template.html":
-                        isi = isi.decode("utf-8").replace(
-                            "INGPO-LOKER-UI-VERSION: 1.0.0",
-                            f"INGPO-LOKER-UI-VERSION: {ui_versi}", 1
+                        isi = re.sub(
+                            r"INGPO-LOKER-UI-VERSION:\s*[^\s]+",
+                            f"INGPO-LOKER-UI-VERSION: {ui_versi}",
+                            isi.decode("utf-8"),
+                            count=1,
                         ).replace(
                             "<title>Career HQ · papan lowongan + riset lamaran</title>",
                             f"<title>Career HQ {ui_versi} · papan lowongan + riset lamaran</title>", 1

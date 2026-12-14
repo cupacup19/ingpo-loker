@@ -10,6 +10,7 @@ import hashlib
 import io
 import json
 import os
+import re
 import ssl
 import sys
 import tempfile
@@ -284,8 +285,11 @@ with tempfile.TemporaryDirectory() as tmp:
 
     # 8f. board-upgrade-ui ke template v1.1.0 baru: UI berubah, #job-data & riset 100% utuh!
     tpl_v2 = tmp_p / "dashboard.v2.html"
-    tpl_v2_html = tpl_asli.read_text(encoding="utf-8").replace(
-        "INGPO-LOKER-UI-VERSION: 1.0.0", "INGPO-LOKER-UI-VERSION: 1.1.0", 1
+    tpl_v2_html = re.sub(
+        r"INGPO-LOKER-UI-VERSION:\s*[^\s]+",
+        "INGPO-LOKER-UI-VERSION: 1.1.0",
+        tpl_asli.read_text(encoding="utf-8"),
+        count=1,
     ).replace(
         "<title>Career HQ · papan lowongan + riset lamaran</title>",
         "<title>Career HQ v1.1 · papan lowongan + riset lamaran</title>", 1

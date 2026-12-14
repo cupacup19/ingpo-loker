@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- INGPO-LOKER-UI-VERSION: 1.0.0 -->
+<!-- INGPO-LOKER-UI-VERSION: 1.0.1 -->
 <html lang="id" data-theme="light">
 <head>
 <meta charset="UTF-8">
@@ -613,7 +613,7 @@
   }
   .portal-strip-wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
   .sliding-tabs { position: relative; display: inline-flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; background: var(--nb-surface-soft); flex-wrap: wrap; }
-  .slide-pill { position: absolute; top: 0; left: 0; height: 36px; border-radius: 999px; background: var(--nb-accent-grad); pointer-events: none; z-index: 0; transition: transform 0.32s var(--m-spring), width 0.32s var(--m-spring), height 0.32s var(--m-spring); }
+  .slide-pill { position: absolute; top: 0; left: 0; height: 36px; border-radius: 999px; background: var(--nb-accent-grad); pointer-events: none; z-index: 0; will-change: transform, width; transition: transform 0.34s var(--m-spring), width 0.34s var(--m-spring), height 0.34s var(--m-spring); }
   .ptab { position: relative; z-index: 1; appearance: none; border: none; background: transparent; color: var(--nb-ink-subtle); min-height: 36px; padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px; cursor: pointer; transition: color 0.18s; }
   .ptab:hover { color: var(--nb-ink-strong); }
   .ptab.on { color: #FFFFFF; }
@@ -626,8 +626,45 @@
   .search-box input::placeholder { color: var(--nb-ink-subtle); }
   .search-box input:focus { background: var(--nb-surface); border-color: var(--c-cobalt); }
   .kbd-hint { position: absolute; right: 12px; font-size: 12px; padding: 2px 7px; border-radius: 6px; background: var(--nb-surface); border: 1px solid var(--nb-border); color: var(--nb-ink-subtle); }
-  .sort-pill { display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 0 14px; border-radius: 999px; background: var(--nb-surface-soft); border: 1px solid var(--nb-border); font-size: 12.5px; color: var(--nb-ink-subtle); }
-  .sort-pill select { border: none; background: transparent; color: var(--nb-ink-strong); font-size: 13px; font-weight: 600; cursor: pointer; }
+  .sort-wrap { position: relative; display: inline-flex; }
+  .sort-pill {
+    appearance: none; display: inline-flex; align-items: center; gap: 7px;
+    min-height: 42px; padding: 0 14px 0 15px; border-radius: 999px;
+    background: var(--nb-surface-soft); border: 1px solid var(--nb-border);
+    font-size: 12.5px; color: var(--nb-ink-subtle); cursor: pointer;
+    transition: background 0.18s, border-color 0.18s, box-shadow 0.18s;
+  }
+  .sort-pill:hover { border-color: var(--nb-border-strong); background: var(--nb-surface); }
+  .sort-pill[aria-expanded="true"] { border-color: var(--c-cobalt); background: var(--nb-surface); box-shadow: 0 0 0 3px var(--nb-ice-soft); }
+  .sort-val { color: var(--nb-ink-strong); font-size: 13px; font-weight: 700; white-space: nowrap; }
+  .sort-chev { width: 15px; height: 15px; color: var(--nb-ink-subtle); transform: rotate(90deg); transition: transform 0.22s var(--m-spring); flex-shrink: 0; }
+  .sort-pill[aria-expanded="true"] .sort-chev { transform: rotate(-90deg); color: var(--c-cobalt); }
+  #nb-app[data-theme="dark"] .sort-pill[aria-expanded="true"] .sort-chev { color: var(--c-sky); }
+  .sort-menu {
+    position: absolute; top: calc(100% + 8px); right: 0; min-width: 226px; z-index: 65;
+    padding: 6px; border-radius: 18px;
+    background: var(--nb-surface); border: 1px solid var(--nb-border-strong);
+    box-shadow: 0 20px 44px rgba(3, 25, 91, 0.18), 0 4px 12px rgba(3, 25, 91, 0.08);
+    display: grid; gap: 2px;
+    animation: sortMenuIn 0.18s var(--m-spring) both;
+  }
+  .sort-menu[hidden] { display: none; }
+  @keyframes sortMenuIn {
+    from { opacity: 0; transform: translate3d(0, -6px, 0); }
+    to { opacity: 1; transform: none; }
+  }
+  .sort-opt {
+    appearance: none; border: none; background: transparent; width: 100%;
+    min-height: 38px; padding: 7px 12px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    font-size: 13px; font-weight: 500; color: var(--nb-ink); text-align: left; cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+  .sort-opt:hover { background: var(--nb-surface-soft); color: var(--nb-ink-strong); }
+  .sort-opt.on { background: var(--nb-ice-soft); color: var(--nb-ice-ink); font-weight: 700; }
+  .sort-chk { font-size: 13px; font-weight: 800; color: var(--c-cobalt); opacity: 0; }
+  #nb-app[data-theme="dark"] .sort-chk { color: var(--c-sky); }
+  .sort-opt.on .sort-chk { opacity: 1; }
   .filter-cta { appearance: none; border: none; min-height: 42px; padding: 0 18px; border-radius: 999px; background: var(--nb-cta-bg); color: var(--nb-cta-fg); font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; transition: background 0.18s; }
   .filter-cta:hover { background: var(--nb-cta-hover); }
   .filter-cta svg { width: 16px; height: 16px; }
@@ -652,12 +689,32 @@
   .f-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-top: 10px; border-top: 1px solid var(--nb-border); font-size: 12.5px; color: var(--nb-ink-subtle); }
   .f-foot select { min-height: 36px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--nb-border-strong); background: var(--nb-surface); color: var(--nb-ink-strong); font-size: 12.5px; cursor: pointer; }
 
-  .board-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+  .board-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
   .board-pills:empty { display: none; }
-  .pill { appearance: none; border: none; background: var(--nb-ice-soft); color: var(--nb-ice-ink); min-height: 32px; padding: 4px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
-  .pill::after { content: " \2715"; opacity: 0.65; }
+  .pill {
+    appearance: none; min-height: 34px; padding: 5px 14px; border-radius: 999px;
+    background: var(--c-ice); color: #03195B;
+    border: 1px solid rgba(25, 81, 252, 0.28);
+    box-shadow: 0 2px 6px rgba(3, 25, 91, 0.06);
+    font-size: 12.5px; font-weight: 700; cursor: pointer;
+    transition: background 0.16s, color 0.16s, border-color 0.16s, box-shadow 0.16s;
+  }
+  .pill:hover { background: var(--c-cobalt); color: #FFFFFF; border-color: var(--c-cobalt); box-shadow: 0 6px 14px rgba(25, 81, 252, 0.24); }
+  #nb-app[data-theme="dark"] .pill {
+    background: #10255E; color: #CBE9FD;
+    border-color: rgba(120, 186, 254, 0.36);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+  }
+  #nb-app[data-theme="dark"] .pill:hover { background: var(--c-cobalt); color: #FFFFFF; border-color: var(--c-azure); }
+  .pill::after { content: " \2715"; opacity: 0.7; }
   .pill:hover::after { opacity: 1; }
-  .pill.buang { background: var(--nb-danger-bg); color: var(--nb-danger-ink); }
+  .pill.buang {
+    background: var(--nb-danger-bg); color: var(--nb-danger-ink);
+    border-color: rgba(185, 28, 28, 0.28);
+  }
+  .pill.buang:hover { background: #B91C1C; color: #FFFFFF; border-color: #B91C1C; box-shadow: 0 6px 14px rgba(185, 28, 28, 0.24); }
+  #nb-app[data-theme="dark"] .pill.buang { border-color: rgba(252, 165, 165, 0.36); }
+  #nb-app[data-theme="dark"] .pill.buang:hover { background: #B91C1C; color: #FFFFFF; border-color: #EF4444; }
   .pill-clear { appearance: none; border: 1px solid var(--nb-border-strong); background: var(--nb-surface); color: var(--nb-ink-strong); min-height: 34px; padding: 5px 15px; border-radius: 999px; font-size: 12.5px; font-weight: 600; cursor: pointer; transition: background 0.18s, color 0.18s; }
   .pill-clear:hover { background: var(--nb-cta-bg); color: var(--nb-cta-fg); border-color: transparent; }
   .pill-clear[hidden] { display: none; }
@@ -1142,6 +1199,7 @@
     .cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 720px) {
+    .sort-menu { left: 0; right: auto; }
     .kpi-grid, .job-cols, .dims-grid, .cols-2, .cols-3, .cols-4 { grid-template-columns: 1fr; }
     .job > summary { flex-wrap: wrap; }
     .job-actions { width: 100%; justify-content: flex-end; }
@@ -1399,14 +1457,18 @@
               <input type="search" id="q" placeholder="Cari posisi, perusahaan, atau lokasi..." aria-label="Cari lowongan">
               <span class="kbd-hint mono" aria-hidden="true">/</span>
             </div>
-            <label class="sort-pill">
-              <span>Urutkan</span>
-              <select id="f-sort" aria-label="Urutkan papan">
-                <option value="skor">Skor tertinggi</option>
-                <option value="terbaru">Terbaru ditemukan</option>
-                <option value="kira">Skor perkiraan dulu</option>
-              </select>
-            </label>
+            <div class="sort-wrap" id="sort-wrap">
+              <button type="button" class="sort-pill" id="sort-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="sort-menu" aria-label="Urutkan papan">
+                <span class="sort-lbl">Urutkan</span>
+                <strong class="sort-val" id="sort-val">Skor tertinggi</strong>
+                <svg class="sort-chev" aria-hidden="true"><use href="#i-chev-r"/></svg>
+              </button>
+              <div class="sort-menu" id="sort-menu" role="listbox" aria-label="Pilihan urutan lowongan" hidden>
+                <button type="button" class="sort-opt on" role="option" aria-selected="true" data-sort="skor"><span>Skor tertinggi</span><span class="sort-chk" aria-hidden="true">&#10003;</span></button>
+                <button type="button" class="sort-opt" role="option" aria-selected="false" data-sort="terbaru"><span>Terbaru ditemukan</span><span class="sort-chk" aria-hidden="true">&#10003;</span></button>
+                <button type="button" class="sort-opt" role="option" aria-selected="false" data-sort="kira"><span>Skor perkiraan dulu</span><span class="sort-chk" aria-hidden="true">&#10003;</span></button>
+              </div>
+            </div>
             <button class="filter-cta" id="f-open" type="button" aria-expanded="false" aria-controls="f-panel">
               <svg aria-hidden="true"><use href="#i-sliders"/></svg>
               <span>Filter</span>
@@ -1690,7 +1752,7 @@ Struktur: .company = grid [aside.side | .content]. Sidebar kiri = navigasi 12 ba
     window.scrollTo({ top: 0 });
     requestAnimationFrame(function () {
       moveNavPill(activeBtn);
-      movePortalPill();
+      movePortalPill(true);
       observeAll();
     });
   }
@@ -2371,16 +2433,26 @@ Struktur: .company = grid [aside.side | .content]. Sidebar kiri = navigasi 12 ba
     if (bc) bc.textContent = fmtN(pakai.length) + ' dari ' + fmtN(KARTU.length) + ' lowongan cocok';
   }
 
-  /* ---- tab portal dengan sliding pill ---- */
-  function movePortalPill() {
+  /* ---- tab portal dengan sliding pill (update in-place agar transisi mulus tanpa lompat) ---- */
+  var portalPillReady = false;
+  var portalKeysSig = '';
+
+  function movePortalPill(instant) {
     var el = document.getElementById('board-portals');
     if (!el) return;
     var pill = el.querySelector('.slide-pill');
     var on = el.querySelector('.ptab.on');
-    if (!pill || !on) return;
+    if (!pill || !on || on.offsetWidth === 0) return;
+    var snap = !!instant || !portalPillReady;
+    if (snap) pill.style.transition = 'none';
     pill.style.width = on.offsetWidth + 'px';
     pill.style.height = on.offsetHeight + 'px';
     pill.style.transform = 'translate3d(' + on.offsetLeft + 'px,' + on.offsetTop + 'px,0)';
+    if (snap) {
+      void pill.offsetWidth;
+      pill.style.transition = '';
+      portalPillReady = true;
+    }
   }
 
   function renderPortal() {
@@ -2392,14 +2464,27 @@ Struktur: .company = grid [aside.side | .content]. Sidebar kiri = navigasi 12 ba
     var tombol = [{ id: '', label: 'Semua portal' }].concat(ada.map(function (p) {
       return { id: p, label: PORTAL[p] || p || 'Tanpa portal' };
     }));
-    el.innerHTML = '<div class="slide-pill" aria-hidden="true"></div>' + tombol.map(function (t) {
+    var sig = tombol.map(function (t) { return t.id; }).join('|');
+    if (sig !== portalKeysSig || !el.querySelector('.slide-pill')) {
+      portalKeysSig = sig;
+      portalPillReady = false;
+      el.innerHTML = '<div class="slide-pill" aria-hidden="true"></div>' + tombol.map(function (t) {
+        return '<button class="ptab" type="button" role="tab" data-portal="' + esc(t.id) + '">'
+          + esc(t.label) + '<span class="n mono">0</span></button>';
+      }).join('');
+    }
+    var btns = el.querySelectorAll('.ptab');
+    for (var i = 0; i < tombol.length; i++) {
+      var t = tombol[i], b = btns[i];
+      if (!b) continue;
+      var on = S.portal === t.id;
       var n = hitungKalau('portal', function (w) { return !t.id || w.portal === t.id; });
-      return '<button class="ptab' + (S.portal === t.id ? ' on' : '') + '" type="button"'
-        + ' role="tab" aria-selected="' + (S.portal === t.id ? 'true' : 'false') + '"'
-        + ' data-portal="' + esc(t.id) + '">' + esc(t.label)
-        + '<span class="n mono">' + fmtN(n) + '</span></button>';
-    }).join('');
-    requestAnimationFrame(movePortalPill);
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      var badge = b.querySelector('.n');
+      if (badge) badge.textContent = fmtN(n);
+    }
+    movePortalPill(false);
   }
 
   /* ---- panel filter 6 sumbu ---- */
@@ -2838,12 +2923,54 @@ Struktur: .company = grid [aside.side | .content]. Sidebar kiri = navigasi 12 ba
     var q = document.getElementById('q');
     if (q) q.addEventListener('input', function () { S.q = (q.value || '').toLowerCase().trim(); ulang(); });
 
-    var sort = document.getElementById('f-sort');
-    if (sort) sort.addEventListener('change', function () { S.sort = sort.value; ulang(); });
+    var sortBtn = document.getElementById('sort-btn');
+    var sortMenu = document.getElementById('sort-menu');
+    var sortValEl = document.getElementById('sort-val');
+    var SORT_LABELS = { skor: 'Skor tertinggi', terbaru: 'Terbaru ditemukan', kira: 'Skor perkiraan dulu' };
+    function setSortUi(val) {
+      S.sort = SORT_LABELS[val] ? val : 'skor';
+      if (sortValEl) sortValEl.textContent = SORT_LABELS[S.sort];
+      if (sortMenu) {
+        sortMenu.querySelectorAll('.sort-opt').forEach(function (opt) {
+          var on = opt.dataset.sort === S.sort;
+          opt.classList.toggle('on', on);
+          opt.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+      }
+    }
+    function bukaSort(open) {
+      if (!sortMenu || !sortBtn) return;
+      sortMenu.hidden = !open;
+      sortBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    function sortTerbuka() { return !!sortMenu && !sortMenu.hidden; }
+    if (sortBtn && sortMenu) {
+      sortBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var next = !sortTerbuka();
+        if (next) bukaPanel(false);
+        bukaSort(next);
+      });
+      sortMenu.addEventListener('click', function (e) {
+        var opt = e.target.closest ? e.target.closest('.sort-opt') : null;
+        if (!opt) return;
+        setSortUi(opt.dataset.sort);
+        bukaSort(false);
+        ulang();
+      });
+      sortMenu.addEventListener('keydown', function (e) {
+        var opts = [].slice.call(sortMenu.querySelectorAll('.sort-opt'));
+        var idx = opts.indexOf(document.activeElement);
+        if (e.key === 'ArrowDown') { e.preventDefault(); opts[(idx + 1) % opts.length].focus(); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); opts[(idx - 1 + opts.length) % opts.length].focus(); }
+        else if (e.key === 'Escape') { e.preventDefault(); bukaSort(false); sortBtn.focus(); }
+      });
+    }
 
     var buka = document.getElementById('f-open');
     if (buka) buka.addEventListener('click', function (e) {
       e.stopPropagation();
+      bukaSort(false);
       bukaPanel(!panelTerbuka());
     });
 
@@ -2933,7 +3060,7 @@ Struktur: .company = grid [aside.side | .content]. Sidebar kiri = navigasi 12 ba
           if (latestBatchIso) S.batch = latestBatchIso;
           S.sort = 'terbaru';
         }
-        if (sort) sort.value = S.sort;
+        setSortUi(S.sort);
         ulang();
         scrollKeDaftar();
       });
@@ -2962,7 +3089,7 @@ Struktur: .company = grid [aside.side | .content]. Sidebar kiri = navigasi 12 ba
       S.status = { baru: true };
       S.sort = 'skor';
       if (q) q.value = '';
-      if (sort) sort.value = 'skor';
+      setSortUi('skor');
       ulang();
       scrollKeDaftar();
     });
@@ -3032,13 +3159,17 @@ Struktur: .company = grid [aside.side | .content]. Sidebar kiri = navigasi 12 ba
     });
 
     document.addEventListener('click', function (e) {
-      if (!panelTerbuka() || e.diPanel) return;
       var t = e.target;
+      if (sortTerbuka() && !(t.closest && t.closest('#sort-wrap'))) bukaSort(false);
+      if (!panelTerbuka() || e.diPanel) return;
       if (t.closest && (t.closest('#f-panel') || t.closest('#f-open'))) return;
       bukaPanel(false);
     });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && panelTerbuka()) {
+      if (e.key === 'Escape' && sortTerbuka()) {
+        bukaSort(false);
+        if (sortBtn) sortBtn.focus();
+      } else if (e.key === 'Escape' && panelTerbuka()) {
         bukaPanel(false);
         if (buka) buka.focus();
       } else if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
@@ -3268,7 +3399,7 @@ Struktur: .company = grid [aside.side | .content]. Sidebar kiri = navigasi 12 ba
   window.addEventListener('resize', function () {
     updateEdges();
     posisiMenu();
-    movePortalPill();
+    movePortalPill(true);
     moveNavPill(document.querySelector('.rail-btn.active'));
     hideChartTooltip();
   });
