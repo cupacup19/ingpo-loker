@@ -56,6 +56,7 @@ ENGINE_ROOT_FILES = {
     "CLAUDE.md",
     "GEMINI.md",
     "README.md",
+    "README.id.md",
     "CHANGELOG.md",
     "LICENSE",
     "VERSION",

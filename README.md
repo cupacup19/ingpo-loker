@@ -1,143 +1,145 @@
 # ingpo-loker
 
-Asisten pencarian kerja & karier pribadi berbasis AI yang berjalan **100% lokal di komputer kamu** (Windows dan macOS). Dirancang agar bisa dipakai siapa saja, termasuk pengguna tanpa latar belakang IT.
+> **English** | [Bahasa Indonesia](README.id.md)
 
-Semua data pribadimu (CV, profil kandidat, daftar lowongan, status lamaran, dan catatan interview) tersimpan **hanya di laptop kamu sendiri** di dalam folder `data/`, tidak pernah diunggah ke server mana pun.
+A local-first AI career and job-search assistant that runs **100% on your own computer** (Windows and macOS). Built so anyone can use it comfortably, even without an IT background.
 
----
-
-## Fitur Utama
-
-1. **Cari Lowongan Otomatis + Skor Kecocokan (`/loker`)**
-   - Menarik lowongan aktif dari **LinkedIn**, **Jobstreet**, dan **Kalibrr** untuk berbagai kota di Indonesia (Jakarta/Tangsel, Jabodetabek, Bandung, Surabaya, Yogyakarta, Semarang, Bali, Medan, Makassar, Remote, seluruh Indonesia, hingga area custom).
-   - Otomatis menyaring duplikat lintas hari dan lintas portal, lalu memberi **skor kecocokan (/100)** lengkap dengan **kekuatan**, **gap jujur**, dan **flag penting** (Talent Pool, agensi rekrutmen, syarat bahasa, kisaran gaji).
-2. **Dashboard Career HQ Lokal (`scripts/Buka-Dashboard`)**
-   - Tampilan web rapi di browser lokal (`http://localhost:8765`) dengan dua ruang kerja: **Papan Lowongan** dan **Riset Lamaran**.
-   - Centang `Dilamar` atau `Lewati` di dashboard langsung tersimpan ke catatan lokal dan dibaca otomatis oleh AI pada pencarian berikutnya.
-3. **Riset Perusahaan & Persiapan Interview (`/int-prep`)**
-   - Menyiapkan panduan interview terstruktur **12 bagian inti** (profil perusahaan, bedah lowongan, orang kunci, kompetitor, strategi gaji, bridge CV, gap jujur, perkenalan diri format STAR ID & EN, latihan pertanyaan tajam + FAQ HR ID & EN, pertanyaan balik ID & EN, dan sumber terverifikasi) ditambah **7 modul kondisional** sesuai tahap lamaran.
-4. **Sempurnakan CV & Edit `.docx` Tanpa Merusak Format**
-   - Menyusun CV baru sesuai aturan **Harvard Resume** + rumus **X-Y-Z** (Google) yang ramah ATS.
-   - Bisa langsung mengedit teks CV `.docx` kamu in-place (`tools/docx_edit.py`) tanpa mengacak-acak font, margin, tabel, atau layout, dan tidak pernah menimpa file CV asli.
-5. **Cover Letter, ATS Checker (`/100`), Red Flag Checker, dan Info Hiring**
-   - Membuat cover letter formal yang pas dengan deskripsi lowongan (JD).
-   - Mengaudit skor kelayakan ATS CV kamu dari 0 sampai 100 beserta daftar perbaikan prioritas.
-   - Membantu menilai red flag saat proses rekrutmen berjalan.
-   - Menulis copywriting pengumuman hiring jika kamu/tim sedang membuka lowongan.
+All of your personal data (CVs, candidate profile, job listings, application statuses, and interview notes) stays **strictly on your local machine** inside the `data/` folder and is never uploaded to any external server.
 
 ---
 
-## Rekomendasi Aplikasi & Akun AI
+## Key Features
 
-> **Rekomendasi Penting:** Untuk mendapatkan hasil analisis lowongan, perbaikan CV, dan riset interview yang maksimal serta proses setup paling mulus, **sangat disarankan menggunakan akun AI berbayar** (seperti Claude Pro/Max, ChatGPT Plus/Pro, atau Gemini berbayar).
+1. **Automated Job Hunting + Job-Fit Scoring (`/loker`)**
+   - Pulls active job openings from **LinkedIn**, **Jobstreet**, and **Kalibrr** across Indonesia (Jakarta/Tangsel, Jabodetabek, Bandung, Surabaya, Yogyakarta, Semarang, Bali, Medan, Makassar, Remote, nationwide Indonesia, or a custom area).
+   - Automatically deduplicates listings across days and across portals, then assigns a **job-fit score (/100)** complete with **strengths**, **honest gaps**, and **key flags** (Talent Pool, recruitment agency, language requirement, salary range).
+2. **Local Career HQ Dashboard (`scripts/Buka-Dashboard`)**
+   - Clean local web interface (`http://localhost:8765`) with two workspaces: **Job Board** (`Papan lowongan`) and **Company Research** (`Riset lamaran`).
+   - Marking a job as Applied (`Dilamar`) or Skipped (`Lewati`) in the dashboard writes straight to your local state so the AI automatically respects it on the next run.
+3. **Company Research & Structured Interview Prep (`/int-prep`)**
+   - Generates a consistent **12-section interview guide** (company profile, role breakdown, key people, competitors, salary strategy, CV bridge, honest gaps, STAR self-introduction in ID & EN, role-specific + HR FAQ practice questions in ID & EN, reverse questions in ID & EN, and verified sources) plus **7 conditional by-stage modules** as your application progresses.
+4. **Resume Polishing & In-Place `.docx` Editing Without Breaking Layout**
+   - Builds ATS-friendly resumes following **Harvard Resume Rules** and Google's **X-Y-Z formula**.
+   - Edits your existing `.docx` resume text in-place (`tools/docx_edit.py`) while preserving fonts, margins, tables, and layout, and never overwrites your master CV.
+5. **Cover Letters, ATS Checker (`/100`), Red Flag Checker, and Hiring Copy**
+   - Drafts tailored formal cover letters directly from your master CV and a job description (JD).
+   - Audits your CV's ATS readiness out of 100 with a prioritized list of concrete fixes.
+   - Helps evaluate recruitment process red flags while you are interviewing.
+   - Writes open-recruitment announcements if you or your team are hiring.
 
-Kamu cukup memilih **salah satu** aplikasi berikut untuk membuka folder `ingpo-loker`:
+---
 
-- **Paling mudah untuk pengguna non-IT:**
-  - **Claude Desktop** (pakai mode **Code** / **Cowork** yang bisa mengakses folder lokal dan terminal)
+## Recommended AI Apps & Accounts
+
+> **Important Recommendation:** For the highest-quality job analysis, CV revisions, and interview research alongside the smoothest setup experience, **using a paid AI subscription is strongly recommended** (such as Claude Pro/Max, ChatGPT Plus/Pro, or paid Gemini).
+
+You only need **one** of the following apps to open the `ingpo-loker` folder:
+
+- **Easiest for non-technical users:**
+  - **Claude Desktop** (using **Code** / **Cowork** mode with local folder and terminal access)
   - **Codex App** (OpenAI)
   - **Antigravity Desktop** (Google)
-- **Untuk pengguna IT / Developer:**
-  - **VS Code**, **Antigravity IDE**, **Orca**, **T3 Code**, atau **Claude Code CLI**
+- **For developers / technical users:**
+  - **VS Code**, **Antigravity IDE**, **Orca**, **T3 Code**, or **Claude Code CLI**
 
-*(Catatan: chat web biasa yang tidak bisa mengakses folder lokal komputer belum didukung pada versi v1.0 ini.)*
+*(Note: standard browser-only AI chats that cannot access local folders or run local scripts are not supported in v1.0 yet.)*
 
 ---
 
-## Persiapan (Cukup Sekali Saja)
+## One-Time Prerequisites
 
-1. **Pasang Python 3** (gratis, jika belum ada di komputer kamu):
-   - Unduh dari [python.org/downloads](https://www.python.org/downloads/).
-   - **Khusus pengguna Windows:** pada layar instalasi pertama, WAJIB centang kotak **"Add python.exe to PATH"** sebelum klik *Install Now*.
-2. **Unduh `ingpo-loker`:**
-   - **Cara termudah (tanpa paham Git):** klik tombol hijau **Code** di halaman GitHub ini -> pilih **Download ZIP** -> ekstrak (Extract All) ke folder pilihanmu (mis. `Documents/ingpo-loker`).
-   - **Cara via Git (opsional):**
+1. **Install Python 3** (free, if you do not have it yet):
+   - Download from [python.org/downloads](https://www.python.org/downloads/).
+   - **Windows users:** on the first installer screen, be sure to check **"Add python.exe to PATH"** before clicking *Install Now*.
+2. **Download `ingpo-loker`:**
+   - **Easiest way (no Git needed):** click the green **Code** button on this GitHub page -> choose **Download ZIP** -> extract it anywhere you like (e.g., `Documents/ingpo-loker`).
+   - **Via Git (optional):**
      ```bash
      git clone https://github.com/cupacup19/ingpo-loker.git
      ```
 
 ---
 
-## Cara Mulai dalam 3 Langkah
+## Get Started in 3 Steps
 
-1. **Buka folder `ingpo-loker`** dari aplikasi AI pilihanmu (Claude Desktop Code/Cowork, Codex, Antigravity Desktop, VS Code, Orca, atau T3 Code).
-2. **Ketik perintah setup awal di chat AI:**
+1. **Open the `ingpo-loker` folder** in your chosen AI app (Claude Desktop Code/Cowork, Codex, Antigravity Desktop, VS Code, Orca, or T3 Code).
+2. **Run the initial setup command in the AI chat:**
    ```text
    /setup
    ```
-   *(Atau cukup tulis biasa: "Mulai setup ingpo-loker untuk saya".)*
-   AI akan memandumu langkah demi langkah dengan bahasa sehari-hari:
-   - Meminta kamu menaruh file CV (`.docx`, `.pdf`, atau `.md`) ke folder `data/cv-master/` (atau tempel teks CV di chat).
-   - Menanyakan 4-5 pertanyaan singkat (domisili/kota incaran, posisi yang dicari, bidang yang ditolak, bahasa, dan ekspektasi gaji opsional).
-   - Otomatis membuat seluruh file konfigurasi dan dashboard awal untukmu. **Kamu tidak perlu mengedit file JSON sendiri.**
-3. **Mulai cari lowongan & buka dashboard:**
-   - Ketik `/loker` di chat AI untuk mulai mencari dan memberi skor lowongan.
-   - Buka folder `scripts/`, lalu **klik ganda**:
+   *(Or simply type: "Help me set up ingpo-loker".)*
+   The AI walks you through onboarding in plain language:
+   - Asks you to place your CV (`.docx`, `.pdf`, or `.md`) into `data/cv-master/` (or paste your CV text into chat).
+   - Asks 4-5 quick questions (city/target area, target roles, industries to exclude, languages, and optional salary range).
+   - Automatically generates all configuration files and your empty dashboard. **You never need to edit JSON files manually.**
+3. **Start searching for jobs & open the dashboard:**
+   - Type `/loker` in the AI chat to fetch and score matching openings.
+   - Open the `scripts/` folder and **double-click**:
      - **Windows:** `Buka-Dashboard.bat`
-     - **Mac:** `Buka-Dashboard.command`
-     *(Khusus Mac saat pertama kali klik ganda: jika muncul peringatan keamanan, klik kanan file -> pilih **Open** -> klik **Open**.)*
+     - **macOS:** `Buka-Dashboard.command`
+     *(First time on macOS: if Gatekeeper warns you, right-click the file -> choose **Open** -> click **Open**.)*
 
 ---
 
-## Daftar Perintah Harian
+## Daily Commands
 
-| Perintah / Contoh Chat | Kegunaan |
+| Command / Example Prompt | What It Does |
 |---|---|
-| `/setup` | Setup awal atau memperbarui profil kandidat |
-| `/loker` | Cari lowongan 14 hari terakhir (LinkedIn, Jobstreet, Kalibrr) + skor ke dashboard |
-| `/loker 7` | Cari lowongan 7 hari terakhir |
-| `/loker luas` | Sapuan lebih luas (ikutkan keyword cadangan) |
-| `/loker digital marketing` | Tambah 1 role ekstra di luar bank keyword rutin |
-| `/loker status` | Cek ringkasan jumlah lowongan (baru, antre, ranked, dilamar, dilewati) |
-| `/loker backlog` | Lanjutkan membaca JD lengkap dari antrean lowongan yang belum kebagian |
-| `/loker draft` | Tampilkan hasil pencarian di chat dulu tanpa langsung menulis ke dashboard |
-| `/int-prep NamaPerusahaan` | Riset perusahaan + panduan interview 12 bagian inti ke tab Riset Lamaran |
-| `/int-prep NamaPerusahaan [link JD]` | Sama, sekaligus membedah deskripsi lowongan dari tautan tersebut |
-| `/int-prep NamaPerusahaan update` | Tambahkan intel pasca-interview, jadwal, atau offering ke tab perusahaan yang sudah ada |
-| `"Cek ATS CV saya"` | Audit skor ATS (/100) + daftar perbaikan prioritas |
-| `"Perbaiki CV .docx saya untuk lowongan ini"` | Edit copywriting CV `.docx` tanpa merusak layout (tersimpan sebagai file baru) |
-| `"Buatkan cover letter untuk lowongan ini"` | Buat cover letter formal berbasis CV master + JD |
-| `"Buatkan copywriting info hiring untuk posisi X"` | Buat pengumuman open recruitment untuk LinkedIn/Instagram |
-| `/update` | Cek dan pasang pembaruan terbaru dari GitHub secara aman |
+| `/setup` | Initial onboarding or updating your candidate profile |
+| `/loker` | Search last 14 days (LinkedIn, Jobstreet, Kalibrr) + score jobs into the dashboard |
+| `/loker 7` | Search last 7 calendar days |
+| `/loker luas` | Broader sweep including optional backup keywords |
+| `/loker digital marketing` | Add one extra role keyword alongside your core keyword bank |
+| `/loker status` | Show summary counts (new, queued, ranked, applied, skipped) without calling portals |
+| `/loker backlog` | Continue fetching full JDs from your local unreviewed queue |
+| `/loker draft` | Preview scored shortlist in chat first without writing to the dashboard |
+| `/int-prep CompanyName` | Research the company + create a 12-section interview guide tab in Career HQ |
+| `/int-prep CompanyName [JD URL]` | Same as above while analyzing the linked job description |
+| `/int-prep CompanyName update` | Add post-interview intel, schedule details, or offer analysis to an existing tab |
+| `"Check my CV ATS score"` | Audit ATS compatibility (/100) + prioritized improvement checklist |
+| `"Tailor my .docx CV for this JD"` | Edit `.docx` CV copy in-place without breaking formatting (saved as a new file) |
+| `"Write a cover letter for this JD"` | Draft a formal cover letter grounded in your master CV and the JD |
+| `"Write a hiring post for role X"` | Draft open-recruitment copy for LinkedIn/Instagram |
+| `/update` | Check and install the latest GitHub updates safely without touching `data/` |
 
 ---
 
-## Cara Update / Patch Tanpa Kehilangan Data
+## Safe Updates & Patches Without Losing Your Data
 
-Aplikasi ini memisahkan tegas **Lapisan Mesin** (kode, prompt, tampilan dashboard) dan **Lapisan Data Pribadi** (seluruh folder `data/`). Saat ada perbaikan parser lowongan, fitur baru, atau perbaikan bug di GitHub, data kamu **tidak akan hilang atau tertimpa**.
+`ingpo-loker` strictly separates the **Engine Layer** (code, prompts, dashboard template) from your **Personal Data Layer** (everything inside `data/`). Whenever portal parsers are fixed, bugs are patched, or UI improvements ship on GitHub, **your local data is never overwritten or deleted**.
 
-Pilih salah satu cara paling mudah:
-1. **Lewat chat AI:** ketik `/update` (atau bilang *"update ingpo-loker"*).
-2. **Klik ganda (tanpa buka AI):** buka folder `scripts/` lalu klik ganda:
+Update in whichever way feels easiest:
+1. **In AI chat:** type `/update` (or say *"update ingpo-loker"*).
+2. **Double-click (without opening an AI app):** open `scripts/` and double-click:
    - **Windows:** `Update-Aplikasi.bat`
-   - **Mac:** `Update-Aplikasi.command`
+   - **macOS:** `Update-Aplikasi.command`
 
-**Apa yang dilakukan updater secara otomatis?**
-- Bekerja untuk user hasil **Download ZIP** maupun hasil **`git clone`**.
-- Otomatis membuat **backup pengaman** (`dashboard.html`, `seen-jobs.json`, profil, dan inventory) ke `data/backups/pre-update-.../` sebelum menyentuh file apa pun.
-- Hanya memperbarui file mesin dan **melewati 100% isi folder `data/` dan `.venv/`**.
-- Jika ada pembaruan tampilan Career HQ, otomatis memindahkan seluruh data lowongan (`#job-data`, diverifikasi sha256) dan semua tab riset perusahaan kamu ke tampilan baru tanpa kehilangan satu baris pun.
+**What the updater does automatically:**
+- Works for both **Download ZIP** users and **`git clone`** users.
+- Creates a timestamped safety backup (`dashboard.html`, `seen-jobs.json`, profile, and inventory) in `data/backups/pre-update-.../` before changing any file.
+- Updates only allowlisted engine files and **skips 100% of `data/` and `.venv/`**.
+- If the Career HQ UI template has a newer version, automatically runs `board-upgrade-ui` to migrate your entire job list (`#job-data`, verified via sha256) and all company research tabs into the new UI with zero data loss.
 
 ---
 
-## Fitur Edit `.docx` (Opsional)
+## Optional `.docx` Editing Support
 
-Pencarian lowongan dan dashboard Career HQ berjalan langsung tanpa install tambahan apa pun. Khusus untuk membaca dan mengedit file CV `.docx` in-place, dibutuhkan pustaka `python-docx` yang akan dipasang otomatis ke folder lokal `.venv/` (aman dan tidak mengganggu Python sistem).
+Job hunting and the Career HQ dashboard work out of the box with zero extra dependencies. Editing `.docx` files in-place requires `python-docx`, which is installed automatically into an isolated local `.venv/` folder (never modifying your system Python).
 
-AI akan otomatis menjalankannya saat dibutuhkan, atau kamu bisa klik ganda:
+The AI will set this up when needed, or you can double-click:
 - **Windows:** `scripts/Siapkan-Edit-Docx.bat`
-- **Mac:** `scripts/Siapkan-Edit-Docx.command`
+- **macOS:** `scripts/Siapkan-Edit-Docx.command`
 
 ---
 
-## Privasi & Keamanan
+## Privacy & Security
 
-- Seluruh CV, profil kandidat, riwayat lowongan, dan arsip riset kamu hanya hidup di folder `data/` lokal di komputer kamu (dan masuk `.gitignore`).
-- File CV di `data/cv-master/` bersifat *read-only*: AI tidak pernah menimpa file aslimu.
-- Server dashboard (`tools/job_board_server.py`) hanya berjalan di `127.0.0.1` (localhost) dan tidak bisa diakses dari jaringan luar.
+- All CVs, candidate profiles, job history, and research archives stay strictly inside your local `data/` folder (fully ignored by `.gitignore`).
+- Master CVs in `data/cv-master/` are read-only: the AI never overwrites your original files.
+- The local dashboard server (`tools/job_board_server.py`) binds only to `127.0.0.1` (localhost) and is unreachable from external networks.
 
 ---
 
-## Lisensi
+## License
 
-Dirilis bebas untuk publik di bawah [MIT License](LICENSE).
+Released openly under the [MIT License](LICENSE).
